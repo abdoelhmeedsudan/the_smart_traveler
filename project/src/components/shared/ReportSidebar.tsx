@@ -9,36 +9,55 @@ import {
   CircleCheck,
   RotateCcw
 } from "lucide-react";
+import { useTheme } from "../../contexts/ThemeContext";
+import { cn } from "../../lib/utils";
 
 export function ReportSidebar(): JSX.Element {
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
   return (
-    <div className="w-[360px] min-h-screen  text-white p-6 space-y-8" dir="rtl">
+    <div className={cn(
+      "w-[360px] min-h-screen p-6 space-y-8",
+      "transition-colors duration-200",
+      isDark 
+        ? "text-white bg-gradient-to-b from-slate-900 to-slate-900/40" 
+        : "text-slate-900 bg-white"
+    )} dir="rtl">
       
       {/* ===== Timeline Section ===== */}
       <div>
-        <h3 className="text-sm text-slate-400 mb-6">مراحل التقديم الذكية</h3>
+        <h3 className={cn(
+          "text-sm mb-6",
+          isDark ? "text-slate-400" : "text-slate-600"
+        )}>مراحل التقديم الذكية</h3>
 
         <div className="relative">
           {/* Vertical Line */}
-          <div className="absolute right-3.5 top-2 bottom-2 w-[2px] bg-slate-700"></div>
+          <div className={cn(
+            "absolute right-3.5 top-2 bottom-2 w-[2px]",
+            isDark ? "bg-slate-700" : "bg-[#E2E8F0]/50"
+          )}></div>
 
           <div className="space-y-8">
 
             {/* Step 1 - Completed */}
             <div className="relative flex items-start gap-4">
-              <div className="z-10 flex items-center justify-center w-8 h-8 rounded-full bg-blue-600 shadow-lg">
-                <Check size={16} />
+              <div className="z-10 flex items-center justify-center w-8 h-8 rounded-full text-white shadow-lg" style={{backgroundColor: "#1E3A8A"}}>
+                <Check size={16} className="text-white" />
               </div>
               <div>
                 <h4 className="font-medium">تفاصيل البحث</h4>
-                <p className="text-xs text-blue-400">مكتمل</p>
+                <p className="text-xs" style={{color: "#1E3A8A"}}>مكتمل</p>
               </div>
             </div>
 
             {/* Step 2 - Active */}
             <div className="relative flex items-start gap-4">
-              <div className="z-10 flex items-center justify-center w-8 h-8 rounded-full bg-blue-500/20 border border-blue-500">
-                <MapPin size={16} className="text-blue-400" />
+              <div className={cn(
+                "z-10 flex items-center justify-center w-8 h-8 rounded-full  border border-blue-500",
+                isDark ? "bg-blue-500/20 text-blue-400" : "bg-[#1E3A8A] text-blue-600"
+              )}>
+                <span size={16} className="text-white" > 2 </span>
               </div>
               <div>
                 <h4 className="font-medium">تحديد الموقع</h4>
@@ -48,8 +67,11 @@ export function ReportSidebar(): JSX.Element {
 
             {/* Step 3 */}
             <div className="relative flex items-start gap-4 opacity-50">
-              <div className="z-10 flex items-center justify-center w-8 h-8 rounded-full bg-slate-700">
-                <Clock size={16} />
+              <div className={cn(
+                "z-10 flex items-center justify-center w-8 h-8 rounded-full",
+                isDark ? "bg-slate-700" : "bg-[#E2E8F0]"
+              )}>
+               <span size={16} className="text-slate-400" > 3 </span>
               </div>
               <div>
                 <h4 className="font-medium">جدولة المواعيد</h4>
@@ -58,8 +80,11 @@ export function ReportSidebar(): JSX.Element {
 
             {/* Step 4 */}
             <div className="relative flex items-start gap-4 opacity-50">
-              <div className="z-10 flex items-center justify-center w-8 h-8 rounded-full bg-slate-700">
-                <FileText size={16} />
+              <div className={cn(
+                "z-10 flex items-center justify-center w-8 h-8 rounded-full",
+                isDark ? "bg-slate-700" : "bg-[#E2E8F0]"
+              )}>
+                <span size={16} className="text-slate-400" > 4 </span>
               </div>
               <div>
                 <h4 className="font-medium">توليد المسودة</h4>
@@ -71,7 +96,10 @@ export function ReportSidebar(): JSX.Element {
       </div>
 
       {/* ===== Templates Card ===== */}
-      <div className="bg-gradient-to-br from-blue-900/40 to-slate-800/60 backdrop-blur-md p-5 rounded-2xl border border-slate-700 shadow-xl">
+      <div className={cn(
+        "bg-gradient-to-br  backdrop-blur-md p-5 rounded-2xl border border-slate-700 shadow-xl",
+        isDark ? "from-blue-900/40 to-slate-800/60" : "from-[#1E3A8A] to-[#3B82F6] text-white"
+      )}>
         
         <div className="flex items-center gap-3">
             <img src="/assets/images/icons/lamp.svg" alt="Templates Icon" className="w-5 h-5" />
@@ -79,20 +107,28 @@ export function ReportSidebar(): JSX.Element {
           
         </div>
 
-        <p className="text-sm text-slate-400 space-y-0 my-[15px]  leading-relaxed">
+        <p className={cn(
+          "text-sm",
+          isDark ? "text-slate-400 space-y-0 my-[15px]  leading-relaxed" : "text-white space-y-0 my-[15px]  leading-relaxed"
+        )}>
           للحصول على أفضل النتائج يرجى إضافة تفاصيل دقيقة
           واختيار الأقسام التي تهمك بعناية.
         </p>
 
         <div className="flex flex-col gap-3">
-          <button className="w-full flex items-center gap-2 bg-slate-800 hover:bg-slate-700 transition p-3 rounded-xl text-sm">
-            <CircleCheck size={16} className="text-blue-400" />
+          <button className={cn(
+            "w-full flex items-center gap-2 transition p-3 rounded-xl text-sm",
+            isDark ? "bg-slate-800 hover:bg-slate-700" : "bg-white/20 "
+          )} >
+            <CircleCheck size={16} style={{color: isDark ? "#1E3A8A" : "#fff"}} />
             <span>تقرير رسمي مع معايرة</span>
             {/* <ArrowRight size={16} /> */}
           </button>
 
-          <button className="w-full flex items-center gap-2 bg-slate-800 hover:bg-slate-700 transition p-3 rounded-xl text-sm">
-            <CircleCheck size={16} className="text-blue-400" />
+           <button className={cn(
+            "w-full flex items-center gap-2 transition p-3 rounded-xl text-sm",
+            isDark ? "bg-slate-800 hover:bg-slate-700" : "bg-white/20 "
+          )} >   <CircleCheck size={16} style={{color: isDark ? "#1E3A8A" : "#fff"}} />
             <span>حدد الأولويات بوضوح</span>
             {/* <ArrowRight size={16} /> */}
           </button>
@@ -100,7 +136,10 @@ export function ReportSidebar(): JSX.Element {
       </div>
 
       {/* ===== AI Assistant Card ===== */}
-      <div className="bg-slate-800/50 border border-slate-800 rounded-2xl p-5 shadow-lg">
+      <div className={cn(
+        "border  rounded-2xl p-5",
+        isDark ? "bg-slate-800/50 border-slate-700" : "bg-white/20 border-slate-200"
+      )}>
         
         <div className="flex flex-col gap-3 ">
           <h4 className="font-semibold flex items-center gap-2 text-slate-400">
@@ -108,11 +147,21 @@ export function ReportSidebar(): JSX.Element {
             {/* <Sparkles size={16} className="text-blue-400" /> */}
            معاينة فورية (AI)
           </h4>
-          <div className="w-20 h-2 bg-blue-700/40 rounded-full"></div>
+          <div className="w-20 h-2 rounded-full" style={{backgroundColor: isDark ? "rgba(30, 58, 138, 0.4)" : "rgba(226, 232, 240, 0.4)"}}></div>
+          {!isDark && (
+            <>  
+              <div className="w-50 h-2 rounded-full" style={{backgroundColor: "rgba(226, 232, 240, 0.4)"}}></div>
+              <div className="w-25 h-2 rounded-full" style={{backgroundColor: "rgba(226, 232, 240, 0.4)"}}></div>
+            </>
+          )}
+
         </div>
 
-        <div className="w-full mt-5 bg-[#12121280] hover:bg-slate-700 transition p-3 rounded-xl border-2 border-slate-700 border-dotted text-xs flex flex-col items-center justify-center gap-2">
-          <RotateCcw size={16} className="text-blue-400" />
+        <div className={cn(
+          "w-full mt-5  transition p-3 rounded-xl border-2  border-dotted text-xs flex flex-col items-center justify-center gap-2",
+          isDark ? "bg-slate-900/50 border-slate-700" : "bg-[#E2E8F0] border-slate-300"
+        )}>
+          <RotateCcw size={16} style={{color: isDark ? "#1E3A8A" : "#E2E8F0"}} />
           <div className="text-slate-400 mt-3">
            جاري تحليل البيانات وتحضير المسودة...
           </div>

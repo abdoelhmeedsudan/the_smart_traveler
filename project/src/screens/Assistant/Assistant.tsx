@@ -4,10 +4,9 @@ import { Card, CardContent } from "../../components/ui/card";
 import { Input } from "../../components/ui/input";
 import { AppLayoutAssistant } from "../../components/layout";
 import { useTranslation } from "../../i18n";
-import { Settings, Send, Paperclip, Mic, PlusCircle, Bell, Plus } from "lucide-react";
+import {  Send, Paperclip, Mic  } from "lucide-react";
 import { fontAr } from "../../lib/constants";
 import { ToggleTheme } from "../../components/shared/toggle-theme";
-import { Link } from "react-router-dom";
 
 type Message = { role: "user" | "assistant"; content: string };
 
