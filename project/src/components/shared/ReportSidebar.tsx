@@ -42,7 +42,10 @@ export function ReportSidebar(): JSX.Element {
 
             {/* Step 1 - Completed */}
             <div className="relative flex items-start gap-4">
-              <div className="z-10 flex items-center justify-center w-8 h-8 rounded-full text-white shadow-lg" style={{backgroundColor: "#1E3A8A"}}>
+              <div className={cn(
+                "z-10 flex items-center justify-center w-8 h-8 rounded-full text-white shadow-lg",
+                isDark ? "bg-blue-600" : "bg-[#1E3A8A]"
+              )}>
                 <Check size={16} className="text-white" />
               </div>
               <div>
