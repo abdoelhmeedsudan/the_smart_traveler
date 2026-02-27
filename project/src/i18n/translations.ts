@@ -85,6 +85,8 @@ export const translations: Record<Locale, Record<string, string>> = {
     "createReport.submit": "إنشاء التقرير :+",
     "createReport.cancel": "إلغاء",
     // Assistant
+    "assistant.title": "مساعد السفر الذكي",
+    "assistant.subtitle": "رفيقك الذكي لتخطيط السفر",
     "assistant.welcome": "مرحبا! أنا مساعد السفر الذكي الخاص بك.",
     "assistant.intro": "لم تقم بإنشاء أي تقارير بعد. أنشئ تقريرا أولا للحصول على مساعدة مخصصة. بمجرد إنشاء التقرير، سأتمكن من مساعدتك في الملخصات التنفيذية، والمتحدثين الرئيسيين، والاجتماعات الثنائية، ومعلومات الطقس، ووجهات اتصال السفارة، ونقاط النقاش، والمزيد!",
     "assistant.suggestedQuestions": "أسئلة مقترحة",
@@ -216,6 +218,8 @@ export const translations: Record<Locale, Record<string, string>> = {
     "createReport.submit": "Create report :+",
     "createReport.cancel": "Cancel",
     "assistant.welcome": "Hello! I'm your Smart Travel Assistant.",
+    "assistant.title": "Smart Travel Assistant",
+    "assistant.subtitle": "Your intelligent companion for travel planning",
     "assistant.intro": "You haven't created any reports yet. Create a report first for personalized assistance. Once the report is created, I can help you with executive summaries, key speakers, bilateral meetings, weather information, embassy contacts, talking points, and more!",
     "assistant.suggestedQuestions": "Suggested questions",
     "assistant.inputPlaceholder": "Ask me anything about your travel reports ....",

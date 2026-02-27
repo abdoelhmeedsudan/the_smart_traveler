@@ -11,7 +11,7 @@ export function UserCard(): JSX.Element {
     <div
       className={cn(
         fontAr,
-        "flex flex-col gap-2 sm:gap-3 p-3 sm:p-4 bg-[#2C3149] rounded-t-xl rounded-b-none",
+        "flex flex-col gap-2 sm:gap-3 m-[16px] p-[16px] sm:p-4 bg-[#1E293B80] rounded-xl border border-slate-700",
       )}
     >
       <div className="flex items-center gap-2 sm:gap-3 [direction:rtl] min-w-0">
@@ -25,7 +25,7 @@ export function UserCard(): JSX.Element {
       </div>
       <Button
         type="button"
-        className="w-full rounded-lg bg-[#373F5C] text-white hover:bg-[#3d4663] h-8 sm:h-9 text-xs sm:text-sm"
+        className="w-full mt-[18px] rounded-lg bg-[#373F5C] text-white hover:bg-[#3d4663] h-8 sm:h-9 text-xs sm:text-sm"
         asChild
       >
         <a href="/login" className="flex items-center justify-center gap-2">

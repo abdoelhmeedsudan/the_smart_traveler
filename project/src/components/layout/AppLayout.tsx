@@ -3,7 +3,7 @@ import { X } from "lucide-react";
 import { cn } from "../../lib/utils";
 import { useTranslation } from "../../i18n";
 import { AppSidebar } from "./AppSidebar";
-import { Header } from "./Header";
+// import { Header } from "./Header";
 
 type AppLayoutProps = Readonly<{ children: React.ReactNode }>;
 
@@ -42,7 +42,7 @@ export function AppLayout({ children }: AppLayoutProps): JSX.Element {
       </aside>
 
       <main className="flex-1 flex flex-col min-w-0 min-h-0 w-full lg:w-auto">
-        <Header onMenuClick={() => setSidebarOpen(true)} />
+        {/* <Header onMenuClick={() => setSidebarOpen(true)} /> */}
         <div className="flex-1 flex flex-col min-h-0 overflow-hidden">{children}</div>
       </main>
     </div>

@@ -4,8 +4,10 @@ import { Card, CardContent } from "../../components/ui/card";
 import { Input } from "../../components/ui/input";
 import { AppLayoutAssistant } from "../../components/layout";
 import { useTranslation } from "../../i18n";
-import { Settings, Send, Paperclip, Mic } from "lucide-react";
+import { Settings, Send, Paperclip, Mic, PlusCircle, Bell, Plus } from "lucide-react";
 import { fontAr } from "../../lib/constants";
+import { ToggleTheme } from "../../components/shared/toggle-theme";
+import { Link } from "react-router-dom";
 
 type Message = { role: "user" | "assistant"; content: string };
 
@@ -47,24 +49,56 @@ export const Assistant = (): JSX.Element => {
 
   return (
     <AppLayoutAssistant>
+      <div className="p-4 flex flex-col sm:flex-row border-b border-slate-800 sm:items-center justify-between gap-4">
+          <div className="flex gap-2">
+            <img src="/assets/images/icons/assistant.svg" alt="" />
+            <h1
+              className={`${fontAr} font-bold text-white text-weight-700 text-[30px] md:text-xl`}
+            >
+              {t("assistant.title")}
+            </h1>
+          <span className="text-slate-500 mx-4"> | </span>
+            <p className={`${fontAr} text-slate-500 text-[14px] mt-[8px]`}>
+              {t("assistant.subtitle")}
+            </p>
+          </div>
+          <div className="flex items-center gap-2 flex-wrap">
+            <ToggleTheme withBg={false} />
+            <div className="flex items-center gap-2 rounded-full border border-slate-600 bg-[#0F172A80] px-[16px] py-[8px]">
+               <span className="rounded-full h-3 w-3 bg-green-500"></span>
+                <span className={`${fontAr} text-slate-400 text-[14px]`}>متصل الان</span>
+            </div>
+            
+            {/* <Avatar className="w-9 h-9 border border-slate-600 shrink-0">
+              <AvatarImage src="/profile.svg" />
+              <AvatarFallback>MA</AvatarFallback>
+            </Avatar> */}
+          </div>
+        </div>
       <div className="flex flex-col flex-1 self-stretch min-h-0 overflow-hidden relative [background:radial-gradient(50%_50%_at_-4325%_-4325%,rgba(59,130,246,0.03)_1%,rgba(59,130,246,0)_1%)]">
         <div className="absolute w-[50%] h-[50%] top-[-10%] left-[-10%] bg-[#2563eb1a] rounded-full blur-[70px] pointer-events-none" />
         <div className="absolute w-[40%] h-[40%] top-[70%] left-[50%] bg-[#4f46e51a] rounded-full blur-[70px] pointer-events-none" />
 
         <div className="flex flex-col flex-1 min-h-0 overflow-y-auto px-4 sm:px-6 md:px-8 py-6 md:py-10">
-          <div className="w-full max-w-4xl mx-auto flex flex-col gap-6 md:gap-8">
+          <div className="ms-[32px] me-[64px] flex flex-col gap-6 md:gap-8 min-h-[80vh]">
             {messages.length === 0 ? (
-              <Card className="relative flex flex-col gap-3 p-4 md:p-6 bg-[#1e3a8a33] rounded-2xl border border-[#3b82f64c] backdrop-blur w-full">
-                <button type="button" className="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-200 rounded-lg" aria-label={t("assistant.settings")}>
-                  <Settings className="w-5 h-5" />
-                </button>
-                <CardContent className="p-0 space-y-3">
-                  <h2 className={`${fontAr} font-medium text-white text-base md:text-lg`}>{t("assistant.welcome")}</h2>
-                  <p className={`${fontAr} font-normal text-slate-300 text-sm md:text-base leading-relaxed`}>
-                    {t("assistant.intro")}
-                  </p>
-                </CardContent>
-              </Card>
+              <>
+                <div className="flex gap-2">
+                  <img src="/assets/images/icons/chat-pot.svg" alt="Assistant Icon" className="w-16 h-16 mx-auto" />
+               
+                <Card className="relative flex flex-col gap-3 p-4 md:p-6 bg-[#111827b2] rounded-2xl rounded-tr-none backdrop-blur w-full">
+                  <button type="button" className="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-200 rounded-lg" aria-label={t("assistant.settings")}>
+                  
+                  </button>
+                  <CardContent className="p-0 space-y-3">
+                    <h2 className={`${fontAr} font-medium text-white text-base md:text-lg`}>{t("assistant.welcome")}</h2>
+                    <p className={`${fontAr} font-normal text-slate-300 text-sm md:text-base leading-relaxed`}>
+                      {t("assistant.intro")}
+                    </p>
+                  </CardContent>
+                </Card>
+                 </div>
+              </>
             ) : (
               <div className="flex flex-col gap-4 w-full">
                 {messages.map((msg, i) => (
@@ -82,8 +116,11 @@ export const Assistant = (): JSX.Element => {
               </div>
             )}
 
-            <div className="flex flex-col gap-3 w-full pt-2">
+            <div className="flex flex-col gap-3 w-full mt-auto">
+              <div className="flex gap-2">
+              <img src="/assets/images/icons/suggetions.svg" alt="" />
               <p className={`${fontAr} font-normal text-slate-400 text-sm`}>{t("assistant.suggestedQuestions")}</p>
+              </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 w-full items-stretch">
                 {SUGGESTED.map((item) => (
                   <Button
@@ -104,7 +141,7 @@ export const Assistant = (): JSX.Element => {
         <div className="shrink-0 px-4 sm:px-6 md:px-8 pb-6 md:pb-8 pt-2">
           <form
             onSubmit={handleSubmit}
-            className="flex max-w-4xl w-full mx-auto items-center gap-2 p-2 bg-[#111827b2] rounded-2xl border border-[#ffffff14] shadow-[0px_20px_50px_#0000004c] backdrop-blur"
+            className="flex   ms-[32px] me-[64px] items-center gap-2 p-2 bg-[#111827b2] rounded-2xl border border-[#ffffff14] shadow-[0px_20px_50px_#0000004c] backdrop-blur"
           >
             <button type="button" className="p-2 text-slate-400 hover:text-slate-200 rounded-lg shrink-0" aria-label={t("assistant.attach")}>
               <Paperclip className="w-5 h-5" />
