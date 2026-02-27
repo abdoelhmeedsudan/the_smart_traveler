@@ -49,7 +49,7 @@ export const Assistant = (): JSX.Element => {
 
   return (
     <AppLayoutAssistant>
-      <div className="p-4 flex flex-col sm:flex-row border-b border-slate-800 sm:items-center justify-between gap-4">
+      <div className="py-4 ms-[32px] me-[64px]  flex flex-col sm:flex-row border-b border-slate-800 sm:items-center justify-between gap-4">
           <div className="flex gap-2">
             <img src="/assets/images/icons/assistant.svg" alt="" />
             <h1
@@ -79,12 +79,15 @@ export const Assistant = (): JSX.Element => {
         <div className="absolute w-[50%] h-[50%] top-[-10%] left-[-10%] bg-[#2563eb1a] rounded-full blur-[70px] pointer-events-none" />
         <div className="absolute w-[40%] h-[40%] top-[70%] left-[50%] bg-[#4f46e51a] rounded-full blur-[70px] pointer-events-none" />
 
-        <div className="flex flex-col flex-1 min-h-0 overflow-y-auto px-4 sm:px-6 md:px-8 py-6 md:py-10">
+        <div className="flex flex-col flex-1 min-h-0 py-6 md:py-10">
           <div className="ms-[32px] me-[64px] flex flex-col gap-6 md:gap-8 min-h-[80vh]">
             {messages.length === 0 ? (
               <>
-                <div className="flex gap-2">
-                  <img src="/assets/images/icons/chat-pot.svg" alt="Assistant Icon" className="w-16 h-16 mx-auto" />
+                <div className="flex gap-6">
+                  <div className="flex items-center justify-center p-3 rounded-3xl w-14 h-14 bg-blue-600">
+
+                  <img src="/assets/images/icons/pot.svg" alt="Assistant Icon" className="w-16 h-16 mx-auto" />
+                  </div>
                
                 <Card className="relative flex flex-col gap-3 p-4 md:p-6 bg-[#111827b2] rounded-2xl rounded-tr-none backdrop-blur w-full">
                   <button type="button" className="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-200 rounded-lg" aria-label={t("assistant.settings")}>
@@ -138,7 +141,7 @@ export const Assistant = (): JSX.Element => {
           </div>
         </div>
 
-        <div className="shrink-0 px-4 sm:px-6 md:px-8 pb-6 md:pb-8 pt-2">
+        <div className="shrink-0 pb-6 md:pb-8 pt-2">
           <form
             onSubmit={handleSubmit}
             className="flex   ms-[32px] me-[64px] items-center gap-2 p-2 bg-[#111827b2] rounded-2xl border border-[#ffffff14] shadow-[0px_20px_50px_#0000004c] backdrop-blur"

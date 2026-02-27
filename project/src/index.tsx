@@ -6,6 +6,7 @@ import { LanguageProvider } from "./contexts/LanguageContext";
 import { Dashboard } from "./screens/Dashboard";
 import { Assistant } from "./screens/Assistant";
 import { CreateReport } from "./screens/CreateReport";
+import { Reports } from "./screens/Reports";
 import { Auth } from "./screens/Auth";
 
 createRoot(document.getElementById("app") as HTMLElement).render(
@@ -17,7 +18,7 @@ createRoot(document.getElementById("app") as HTMLElement).render(
             <Route path="/" element={<Dashboard />} />
             <Route path="/login" element={<Auth />} />
             <Route path="/signup" element={<Auth />} />
-            <Route path="/reports" element={<Dashboard />} />
+            <Route path="/reports" element={<Reports />} />
             <Route path="/reports/new" element={<CreateReport />} />
             <Route path="/assistant" element={<Assistant />} />
           </Routes>

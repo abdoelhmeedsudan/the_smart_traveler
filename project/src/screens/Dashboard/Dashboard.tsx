@@ -1,9 +1,5 @@
 import { Link } from "react-router-dom";
-import {
-  Avatar,
-  AvatarFallback,
-  AvatarImage,
-} from "../../components/ui/avatar";
+
 import { Badge } from "../../components/ui/badge";
 import { Button } from "../../components/ui/button";
 import { Card, CardContent } from "../../components/ui/card";
@@ -22,8 +18,8 @@ import {
   FileCheck,
   AlertTriangle,
   Download,
-  ExternalLink,
-  History
+  History,
+  ArrowLeft
 } from "lucide-react";
 import { fontAr } from "../../lib/constants";
 import { ToggleTheme } from "../../components/shared/toggle-theme";
@@ -66,17 +62,24 @@ const newsItems = [
     title:
       "إدارة الغذاء والدواء الأمريكية تعلن عن عملية تسريع الموافقة على الأدوية",
     time: "قبل 5 ساعات",
-    icon: Pill,
+    img: '/assets/images/pictures/tree.png',
+    source: "Bloomberg", 
+    description : "الوكالة تطلق مبادرة جديدة لتسريع وصول الأدوية المبتكرة إلى السوق."
   },
   {
     title: "وزراء صحة دول التعاون الخليجي يجتمعون بشأن تسعير الأدوية الإقليمي",
     time: "قبل 5 ساعات",
-    icon: Building2,
+      img: '/assets/images/pictures/green-tree.png',
+    source: "Gulf news",
+    description : "الاجتماع يهدف إلى تعزيز التعاون الإقليمي في مجال تسعير الأدوية وتبادل المعلومات."
+
   },
   {
     title: "الصين ترفع قيود الاستيراد عن المستلزمات الطبية الرئيسية",
     time: "قبل 6 ساعات",
-    icon: FileCheck,
+      img: '/assets/images/pictures/book.png',
+    source: "Reuters",
+    description : "الخطوة تأتي في إطار جهود الصين لتحسين سلاسل الإمداد الطبية العالمية."
   },
 ];
 
@@ -109,6 +112,19 @@ const latestReports = [
     statusVariant: "review" as const,
   },
 ];
+
+const sourceColors = [
+  { text: "text-red-400", border: "border-red-400", bg: "bg-red-600/10" },
+  { text: "text-blue-400", border: "border-blue-400", bg: "bg-blue-600/10" },
+  { text: "text-emerald-400", border: "border-emerald-400", bg: "bg-emerald-600/10" },
+  { text: "text-amber-400", border: "border-amber-400", bg: "bg-amber-600/10" },
+  { text: "text-purple-400", border: "border-purple-400", bg: "bg-purple-600/10" },
+  { text: "text-pink-400", border: "border-pink-400", bg: "bg-pink-600/10" },
+];
+
+function getSourceColor(index: number) {
+  return sourceColors[index % sourceColors.length];
+}
 
 export const Dashboard = (): JSX.Element => {
   const t = useTranslation();
@@ -230,25 +246,25 @@ export const Dashboard = (): JSX.Element => {
            <Card className="bg-[#172033]  rounded-xl backdrop-blur">
             <CardContent className="p-0">
               <div className="flex items-center justify-between p-4 bg-[#0F172A66] ">
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-3">
                   <img src="/assets/images/icons/verify-search.svg" alt="" />
                 <h2 className={`${fontAr} font-bold text-lg text-white text-base`}>
                   {t("dashboard.whoAlerts")}
                 </h2>
                 </div>
                 <div className="flex items-center gap-1">
-                  {/* <button
-                    type="button"
-                    className="p-1.5 text-slate-400 hover:text-slate-200 rounded"
-                  >
-                    <RefreshCw className="w-4 h-4" />
-                  </button> */}
                   <button
                     type="button"
                     className="p-1.5 text-slate-400 hover:text-slate-200 rounded"
                   >
-                    <MoreHorizontal className="w-4 h-4" />
+                    <RefreshCw className="w-4 h-4" />
                   </button>
+                  {/* <button
+                    type="button"
+                    className="p-1.5 text-slate-400 hover:text-slate-200 rounded"
+                  >
+                    <MoreHorizontal className="w-4 h-4" />
+                  </button> */}
                 </div>
               </div>
               <div className="p-4 space-y-4">
@@ -302,7 +318,7 @@ export const Dashboard = (): JSX.Element => {
           <Card className="bg-[#172033]  rounded-xl backdrop-blur">
             <CardContent className="p-0">
               <div className="flex items-center justify-between p-4 bg-[#0F172A66]">
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-3">
                   <img src="/assets/images/icons/verify-plus.svg" alt="" />
                   <h2
                     className={`${fontAr} font-bold text-lg text-white text-base`}
@@ -311,40 +327,47 @@ export const Dashboard = (): JSX.Element => {
                   </h2>
                 </div>
                 <div className="flex items-center gap-1">
-                  <button
-                    type="button"
-                    className="p-1.5 text-slate-400 hover:text-slate-200 rounded"
-                  >
-                    <RefreshCw className="w-4 h-4" />
-                  </button>
                   {/* <button
                     type="button"
                     className="p-1.5 text-slate-400 hover:text-slate-200 rounded"
                   >
-                    <MoreHorizontal className="w-4 h-4" />
+                    <RefreshCw className="w-4 h-4" />
                   </button> */}
+                  <button
+                    type="button"
+                    className="p-1.5 text-slate-400 hover:text-slate-200 rounded"
+                  >
+                    <MoreHorizontal className="w-4 h-4" />
+                  </button>
                 </div>
               </div>
-              <div className="p-4 space-y-4">
-                {newsItems.map((n) => (
+              <div className="px-[24px] py-4 space-y-[24px]">
+                {newsItems.map((n, index) => {
+                  const colors = getSourceColor(index);
+                  return (
                   <div key={n.title} className="flex gap-3">
-                    <div className="p-2 rounded-lg bg-slate-800 text-slate-400 shrink-0">
-                      <n.icon className="w-4 h-4" />
+                    <div className=" min-w-[62px] max-h-[62px] rounded-xl bg-white flex items-center justify-center text-slate-400 shrink-0">
+                      <img src={n.img} alt={n.title} className="min-w-[62px] max-h-[62px] rounded-xl" />
                     </div>
                     <div className="min-w-0">
-                      <p
-                        className={`${fontAr} text-slate-200 text-sm [direction:rtl] leading-relaxed`}
-                      >
-                        {n.title}
-                      </p>
-                      <p
-                        className={`${fontAr} text-slate-500 text-xs mt-1 [direction:rtl]`}
+                      <div className="flex items-center gap-3">
+                        <span className={`${fontAr} ${colors.text} rounded-full border ${colors.border} ${colors.bg} px-3 py-1 text-xs font-medium`}>{n.source}</span>
+                           <p
+                        className={`${fontAr} text-slate-500 text-xs [direction:rtl]`}
                       >
                         {n.time}
                       </p>
+                      </div>
+                      <p
+                        className={`${fontAr} text-slate-200 text-sm [direction:rtl] leading-relaxed mt-2`}
+                      >
+                        {n.title}
+                      </p>
+                      <span className="text-slate-400 text-xs">{n.description}</span>
                     </div>
                   </div>
-                ))}
+                );
+                })}
               </div>
           <div className="p-4 absolute bottom-0 left-0 right-0 bg-[#0F172A66]">
                 <Button
@@ -372,9 +395,10 @@ export const Dashboard = (): JSX.Element => {
               <Button
                 variant="ghost"
                 size="sm"
-                className="text-slate-400 hover:text-slate-200 justify-start sm:justify-end"
+                className="text-blue-500 hover:text-slate-200 justify-start sm:justify-end"
               >
                 {t("dashboard.viewAll")}
+                <ArrowLeft className="w-4 h-4 ms-1" />
               </Button>
             </div>
             <div className="overflow-x-auto">
@@ -401,7 +425,8 @@ export const Dashboard = (): JSX.Element => {
                       key={r.destination}
                       className="border-b border-[#ffffff0a] hover:bg-[#ffffff05]"
                     >
-                      <td className="py-3 px-2 md:px-4 text-slate-200 text-xs md:text-sm">
+                      <td className="py-3 px-2 md:px-4 flex items-center gap-3 text-slate-200 text-xs md:text-sm">
+                        <img src="assets/images/icons/pdf.svg" alt="" />
                         {r.destination}
                       </td>
                       <td className="py-3 px-2 md:px-4 text-slate-400 text-xs md:text-sm">
@@ -419,7 +444,7 @@ export const Dashboard = (): JSX.Element => {
                         </Badge>
                       </td>
                       <td className="py-3 px-2 md:px-4">
-                        <div className="flex gap-1 justify-end">
+                        <div className="flex gap-1 justify-start">
                           <button
                             type="button"
                             className="p-2 text-slate-400 hover:text-slate-200 rounded-lg"
