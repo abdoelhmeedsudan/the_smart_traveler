@@ -6,6 +6,8 @@ import { Card, CardContent } from "../../components/ui/card";
 import { AppLayout } from "../../components/layout";
 import { MetricCard } from "../../components/shared";
 import { useTranslation } from "../../i18n";
+import { useTheme } from "../../contexts/ThemeContext";
+import { cn } from "../../lib/utils";
 import {
   Bell,
   PlusCircle,
@@ -13,8 +15,6 @@ import {
   Eye,
   RefreshCw,
   MoreHorizontal,
-  Pill,
-  Building2,
   FileCheck,
   AlertTriangle,
   Download,
@@ -24,32 +24,7 @@ import {
 import { fontAr } from "../../lib/constants";
 import { ToggleTheme } from "../../components/shared/toggle-theme";
 
-const metrics = [
-  {
-    labelKey: "dashboard.totalReports",
-    value: "24",
-    iconBgColor: "bg-[#3B82F6]/20",
-    icon: FileCheck,
-    color: "text-white",
-    iconUrl: "/assets/images/icons/total-reps.svg",
-  },
-  {
-    labelKey: "dashboard.readyReports",
-    value: "18",
-    iconBgColor: "bg-emerald-800/20",
-    icon: FileCheck,
-    color: "text-emerald-500",
-    iconUrl: "/assets/images/icons/verify.svg",
-  },
-  {
-    labelKey: "dashboard.drafts",
-    value: "6",
-    iconBgColor: "bg-amber-800/20",
-    icon: FileText,
-    color: "text-amber-500",
-    iconUrl: "/assets/images/icons/draft.svg",
-  },
-];
+  
 
 const mapDates = [
   { label: "دبي - 12 مارس" },
@@ -127,32 +102,76 @@ function getSourceColor(index: number) {
 }
 
 export const Dashboard = (): JSX.Element => {
+
   const t = useTranslation();
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
+  const metrics =  [
+  {
+    labelKey: "dashboard.totalReports",
+    value: "24",
+    iconBgColor: isDark ? "bg-[#3B82F6]/20" : "bg-[#EFF6FF]",
+    icon: FileCheck,
+    color: isDark ? "text-white" : "text-[#1E3A8A]",
+    iconUrl: "/assets/images/icons/total-reps.svg",
+  },
+  {
+    labelKey: "dashboard.readyReports",
+    value: "18",
+    iconBgColor: isDark ? "bg-emerald-800/20" : "bg-[#F0FDF4]",
+    icon: FileCheck,
+    color: "text-emerald-500",
+    iconUrl: "/assets/images/icons/verify.svg",
+  },
+  {
+    labelKey: "dashboard.drafts",
+    value: "6",
+    iconBgColor: isDark ? "bg-amber-800/20" : "bg-[#FFF7ED]",
+    icon: FileText,
+    color: "text-amber-500",
+    iconUrl: "/assets/images/icons/draft.svg",
+  },
+];
   return (
     <AppLayout>
-      <div className="p-4 sm:p-6 md:p-8 space-y-6 md:space-y-8 overflow-auto">
+      <div className={cn(
+        "p-4 sm:p-6 md:p-8 space-y-6 md:space-y-8 overflow-auto transition-colors duration-200",
+        isDark ? "bg-app-gray-900" : "bg-white"
+      )}>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h1
-              className={`${fontAr} font-bold text-white text-weight-700 text-[30px] md:text-xl`}
+              className={cn(
+                `${fontAr} font-bold text-weight-700 text-[30px] md:text-xl`,
+                isDark ? "text-white" : "text-slate-900"
+              )}
             >
               {t("dashboard.title")}
             </h1>
-            <p className={`${fontAr} text-slate-500 text-[14px] mt-[8px]`}>
+            <p className={cn(
+              `${fontAr} text-[14px] mt-[8px]`,
+              isDark ? "text-slate-500" : "text-slate-600"
+            )}>
               {t("dashboard.subtitle")}
             </p>
           </div>
           <div className="flex items-center gap-2 flex-wrap">
             <ToggleTheme />
             <Link to="/reports/new">
-              <Button className="inline-flex rounded-[20px] items-center h-[54px] gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm">
+              <Button className={cn(
+                "inline-flex rounded-[20px] items-center h-[54px] gap-2 px-4 py-2 text-white text-sm transition-colors",
+                isDark ? "bg-blue-600 hover:bg-blue-700" : "bg-[#1E3A8A]"
+              )}>
                 <PlusCircle className="w-4 h-4 shrink-0" />
                 <span className={fontAr}>{t("dashboard.newReport")}</span>
               </Button>
             </Link>
             <button
               type="button"
-              className="w-[50px] h-[46px] flex justify-center  items-center rounded-full bg-slate-800/80"
+              className={cn(
+                "w-[50px] h-[46px] flex justify-center items-center rounded-full transition-colors",
+                isDark ? "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80" : "bg-white text-slate-600 hover:bg-slate-200"
+              )}
               aria-label={t("dashboard.notifications")}
             >
               <Bell className="w-4 h-4" />
@@ -176,53 +195,83 @@ export const Dashboard = (): JSX.Element => {
           ))}
         </div>
 
-        <Card className="overflow-hidden bg-[#111827b2] border-[#ffffff14] rounded-xl backdrop-blur">
+        <Card className={cn(
+          "overflow-hidden rounded-xl backdrop-blur transition-colors duration-200",
+          isDark ? "bg-[#111827b2] border-[#ffffff14]" : "bg-white border-slate-200"
+        )}>
           <CardContent className="p-0">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-4 border-b border-[#ffffff14]">
+            <div className={cn(
+              "flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-4 border-b",
+              isDark ? "border-[#ffffff14]" : "border-slate-200"
+            )}>
               <div className="flex items-center gap-2">
                 {/* <Globe className="w-5 h-5 text-slate-400 shrink-0" /> */}
                 <img src="/assets/images/icons/world.png" />
-                <h2 className={`${fontAr} font-semibold text-white text-base`}>
+                <h2 className={cn(
+                  `${fontAr} font-semibold text-base`,
+                  isDark ? "text-white" : "text-slate-900"
+                )}>
                   {t("dashboard.mapTitle")}
                 </h2>
               </div>
               <div className="flex items-center gap-3 flex-wrap">
-                <span className="flex items-center gap-1.5 text-xs text-slate-400">
+                <span className={cn(
+                  "flex items-center gap-1.5 text-xs",
+                  isDark ? "text-slate-400" : "text-slate-600"
+                )}>
                   <span className="w-2 h-2 rounded-full bg-red-500" />{" "}
                   {t("dashboard.high")}
                 </span>
-                <span className="flex items-center gap-1.5 text-xs text-slate-400">
+                <span className={cn(
+                  "flex items-center gap-1.5 text-xs",
+                  isDark ? "text-slate-400" : "text-slate-600"
+                )}>
                   <span className="w-2 h-2 rounded-full bg-amber-500" />{" "}
                   {t("dashboard.medium")}
                 </span>
-                <span
-                  className="flex items-center gap-1.5 text-xs text-slate-400
-                +6666"
-                >
+                <span className={cn(
+                  "flex items-center gap-1.5 text-xs",
+                  isDark ? "text-slate-400" : "text-slate-600"
+                )}>
                   <span className="w-2 h-2 rounded-full bg-emerald-500" />{" "}
                   {t("dashboard.low")}
                 </span>
               </div>
             </div>
-            <div className="relative h-[540px] md:h-[520px] bg-[#0F172ACC] flex items-center justify-center">
-              <div className="absolute top-4 left-4 flex flex-col gap-1">
+            <div className={cn(
+              "relative h-[540px] md:h-[520px] flex items-center justify-center",
+              isDark ? "bg-[#0F172ACC]" : "bg-slate-50"
+            )}>
+              <div className="absolute top-4 left-4 flex flex-col gap-1 z-10">
                 <button
                   type="button"
-                  className="w-8 h-8 rounded bg-slate-800 text-slate-300 flex items-center justify-center hover:bg-slate-700"
+                  className={cn(
+                    "w-[40px] h-[40px] rounded font-bold flex items-center justify-center transition-colors",
+                    isDark ? "bg-slate-800 text-slate-300 hover:bg-slate-700" : "bg-white text-slate-600 hover:bg-slate-300"
+                  )}
                 >
                   +
                 </button>
                 <button
                   type="button"
-                  className="w-8 h-8 rounded bg-slate-800 text-slate-300 flex items-center justify-center hover:bg-slate-700"
+                  className={cn(
+                    "w-[40px] h-[40px] rounded font-bold flex items-center justify-center transition-colors",
+                    isDark ? "bg-slate-800 text-slate-300 hover:bg-slate-700" : "bg-white text-slate-600 hover:bg-slate-300"
+                  )}
                 >
                   −
                 </button>
               </div>
               <div className="bg-[url('/assets/images/pictures/bg-map.png')]  w-full h-full bg-cover bg-center absolute inset-0 opacity-20"></div>
 
-              <div className="absolute bottom-4 items-center backdrop-blur-sm left-4 right-4 justify-between flex flex-wrap gap-2 p-4 bg-[#172033B2] rounded-[16px]">
-                <p className="px-4 flex gap-3 items-center text-white text-sm">
+              <div className={cn(
+                "absolute bottom-4 items-center backdrop-blur-sm left-4 right-4 justify-between flex flex-wrap gap-2 p-4 rounded-[16px]",
+                isDark ? "bg-[#172033B2]" : "bg-white/80"
+              )}>
+                <p className={cn(
+                  "px-4 flex gap-3 items-center text-sm",
+                  isDark ? "text-white" : "text-slate-900"
+                )}>
                   <img src="assets/images/icons/fly.svg" alt="" />
                   {t("dashboard.upcomingDestinations")}
                 </p>
@@ -231,7 +280,12 @@ export const Dashboard = (): JSX.Element => {
                     <button
                       key={d.label}
                       type="button"
-                      className="px-4 py-2 rounded-lg bg-slate-800 text-slate-300 text-sm hover:bg-slate-700 [direction:rtl]"
+                      className={cn(
+                        "px-4 font-bold py-2 rounded-2xl text-sm transition-colors [direction:rtl]",
+                        isDark 
+                          ? "bg-slate-800 text-slate-300 hover:bg-slate-700" 
+                          : "bg-white text-slate-700 hover:bg-slate-200"
+                      )}
                     >
                       {d.label}
                     </button>
@@ -243,19 +297,31 @@ export const Dashboard = (): JSX.Element => {
         </Card>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-           <Card className="bg-[#172033]  rounded-xl backdrop-blur">
+           <Card className={cn(
+             "rounded-xl backdrop-blur transition-colors duration-200",
+             isDark ? "bg-[#172033]" : "bg-white"
+           )}>
             <CardContent className="p-0">
-              <div className="flex items-center justify-between p-4 bg-[#0F172A66] ">
+              <div className={cn(
+                "flex items-center justify-between p-4",
+                isDark ? "bg-[#0F172A66]" : "bg-slate-50"
+              )}>
                 <div className="flex items-center gap-3">
                   <img src="/assets/images/icons/verify-search.svg" alt="" />
-                <h2 className={`${fontAr} font-bold text-lg text-white text-base`}>
+                <h2 className={cn(
+                  `${fontAr} font-bold text-lg text-base`,
+                  isDark ? "text-white" : "text-slate-900"
+                )}>
                   {t("dashboard.whoAlerts")}
                 </h2>
                 </div>
                 <div className="flex items-center gap-1">
                   <button
                     type="button"
-                    className="p-1.5 text-slate-400 hover:text-slate-200 rounded"
+                    className={cn(
+                      "p-1.5 rounded transition-colors",
+                      isDark ? "text-slate-400 hover:text-slate-200" : "text-slate-500 hover:text-slate-700"
+                    )}
                   >
                     <RefreshCw className="w-4 h-4" />
                   </button>
@@ -278,34 +344,56 @@ export const Dashboard = (): JSX.Element => {
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between ">
                           <h5 className={`${fontAr} ${a.high ? "text-red-400" : "text-orange-400"} text-bold text-[10px]`}>{a.high ? "تحذير عالي" : "تحديث دوري"}</h5>
-                          <span className="text-slate-400 text-[10px]">قبل ساعتين</span>
+                          <span className={cn(
+                            "text-[10px]",
+                            isDark ? "text-slate-400" : "text-slate-500"
+                          )}>قبل ساعتين</span>
                       </div>
                       <p
-                        className={`${fontAr} text-slate-200 text-sm my-[8px] [direction:rtl] leading-relaxed`}
+                        className={cn(
+                          `${fontAr} text-sm my-[8px] [direction:rtl] leading-relaxed`,
+                          isDark ? "text-slate-200" : "text-slate-900"
+                        )}
                       >
                         {a.title}
                       </p>
                       <p
-                        className={`${fontAr} text-slate-500 text-xs mt-1 [direction:rtl]`}
+                        className={cn(
+                          `${fontAr} text-xs mt-1 [direction:rtl]`,
+                          isDark ? "text-slate-500" : "text-slate-600"
+                        )}
                       >
                         {a.desc}
                       </p>
                       <div >
                         {a.cuntories.map((c) => (
-                          <span key={c} className="inline-block px-3 py-1.5 my-[17px] text-xs text-slate-400 bg-slate-800 rounded-full mr-1">
+                          <span key={c} className={cn(
+                            "inline-block px-3 py-1.5 my-[17px] text-xs rounded-full mr-1 transition-colors",
+                            isDark 
+                              ? "text-slate-400 bg-slate-800" 
+                              : "text-slate-600 bg-slate-200"
+                          )}>
                             {c}
                           </span>
                         ))}
                       </div>
-                     {index !== whoAlerts.length - 1 && <hr  />}
+                     {index !== whoAlerts.length - 1 && <hr className={isDark ? "border-slate-700" : "border-slate-200"} />}
                     </div>
                   </div>
                 ))}
               </div>
-              <div className="p-4 bg-[#0F172A66]">
+              <div className={cn(
+                "p-4",
+                isDark ? "bg-[#0F172A66]" : "bg-slate-50"
+              )}>
                 <Button
-                  
-                  className="w-full bg-transparent font-bold text-blue-600 hover:bg-transparent"
+                  variant="ghost"
+                  className={cn(
+                    "w-full font-bold transition-colors",
+                    isDark 
+                      ? "bg-transparent text-blue-600 hover:bg-transparent" 
+                      : "bg-transparent text-[#1E3A8A]"
+                  )}
                 >
                   <span className={`${fontAr} text-sm`}>
                     {t("dashboard.viewAllAlerts")}
@@ -315,13 +403,22 @@ export const Dashboard = (): JSX.Element => {
               </div>
             </CardContent>
           </Card>
-          <Card className="bg-[#172033]  rounded-xl backdrop-blur">
+          <Card className={cn(
+            "rounded-xl backdrop-blur transition-colors duration-200",
+            isDark ? "bg-[#172033]" : "bg-white"
+          )}>
             <CardContent className="p-0">
-              <div className="flex items-center justify-between p-4 bg-[#0F172A66]">
+              <div className={cn(
+                "flex items-center justify-between p-4",
+                isDark ? "bg-[#0F172A66]" : "bg-slate-50"
+              )}>
                 <div className="flex items-center gap-3">
                   <img src="/assets/images/icons/verify-plus.svg" alt="" />
                   <h2
-                    className={`${fontAr} font-bold text-lg text-white text-base`}
+                    className={cn(
+                      `${fontAr} font-bold text-lg text-base`,
+                      isDark ? "text-white" : "text-slate-900"
+                    )}
                   >
                     {t("dashboard.newsTitle")}
                   </h2>
@@ -335,7 +432,10 @@ export const Dashboard = (): JSX.Element => {
                   </button> */}
                   <button
                     type="button"
-                    className="p-1.5 text-slate-400 hover:text-slate-200 rounded"
+                    className={cn(
+                      "p-1.5 rounded transition-colors",
+                      isDark ? "text-slate-400 hover:text-slate-200" : "text-slate-500 hover:text-slate-700"
+                    )}
                   >
                     <MoreHorizontal className="w-4 h-4" />
                   </button>
@@ -346,33 +446,53 @@ export const Dashboard = (): JSX.Element => {
                   const colors = getSourceColor(index);
                   return (
                   <div key={n.title} className="flex gap-3">
-                    <div className=" min-w-[62px] max-h-[62px] rounded-xl bg-white flex items-center justify-center text-slate-400 shrink-0">
+                    <div className={cn(
+                      "min-w-[62px] max-h-[62px] rounded-xl flex items-center justify-center shrink-0",
+                      isDark ? "bg-white" : "bg-slate-100"
+                    )}>
                       <img src={n.img} alt={n.title} className="min-w-[62px] max-h-[62px] rounded-xl" />
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-3">
                         <span className={`${fontAr} ${colors.text} rounded-full border ${colors.border} ${colors.bg} px-3 py-1 text-xs font-medium`}>{n.source}</span>
                            <p
-                        className={`${fontAr} text-slate-500 text-xs [direction:rtl]`}
+                        className={cn(
+                          `${fontAr} text-xs [direction:rtl]`,
+                          isDark ? "text-slate-500" : "text-slate-600"
+                        )}
                       >
                         {n.time}
                       </p>
                       </div>
                       <p
-                        className={`${fontAr} text-slate-200 text-sm [direction:rtl] leading-relaxed mt-2`}
+                        className={cn(
+                          `${fontAr} text-sm [direction:rtl] leading-relaxed mt-2`,
+                          isDark ? "text-slate-200" : "text-slate-900"
+                        )}
                       >
                         {n.title}
                       </p>
-                      <span className="text-slate-400 text-xs">{n.description}</span>
+                      <span className={cn(
+                        "text-xs",
+                        isDark ? "text-slate-400" : "text-slate-600"
+                      )}>{n.description}</span>
                     </div>
                   </div>
                 );
                 })}
               </div>
-          <div className="p-4 absolute bottom-0 left-0 right-0 bg-[#0F172A66]">
+          <div className={cn(
+            "p-4 absolute bottom-0 left-0 right-0",
+            isDark ? "bg-[#0F172A66]" : "bg-slate-50"
+          )}>
                 <Button
-                  
-                  className="w-full bg-transparent font-bold text-blue-600 hover:bg-transparent"
+                  variant="ghost"
+                  className={cn(
+                    "w-full font-bold transition-colors",
+                    isDark 
+                      ? "bg-transparent text-blue-600 hover:bg-transparent" 
+                      : "bg-transparent text-[#1E3A8A]"
+                  )}
                 >
                   <span className={`${fontAr} text-sm`}>
                     {t("dashboard.viewAllNews")}
@@ -386,16 +506,30 @@ export const Dashboard = (): JSX.Element => {
          
         </div>
 
-        <Card className="bg-[#111827b2] border-[#ffffff14] rounded-xl backdrop-blur">
+        <Card className={cn(
+          "rounded-xl backdrop-blur transition-colors duration-200",
+          isDark ? "bg-[#111827b2] border-[#ffffff14]" : "bg-white border-slate-200"
+        )}>
           <CardContent className="p-0">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-4 border-b border-[#ffffff14]">
-              <h2 className={`${fontAr} font-bold text-lg text-white text-base`}>
+            <div className={cn(
+              "flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-4 border-b",
+              isDark ? "border-[#ffffff14]" : "border-slate-200"
+            )}>
+              <h2 className={cn(
+                `${fontAr} font-bold text-lg text-base`,
+                isDark ? "text-white" : "text-slate-900"
+              )}>
                 {t("dashboard.latestReports")}
               </h2>
               <Button
                 variant="ghost"
                 size="sm"
-                className="text-blue-500 hover:text-slate-200 justify-start sm:justify-end"
+                className={cn(
+                  "justify-start sm:justify-end transition-colors",
+                  isDark 
+                    ? "text-blue-500 hover:text-slate-200" 
+                    : "text-blue-600 hover:text-blue-700"
+                )}
               >
                 {t("dashboard.viewAll")}
                 <ArrowLeft className="w-4 h-4 ms-1" />
@@ -404,17 +538,32 @@ export const Dashboard = (): JSX.Element => {
             <div className="overflow-x-auto">
               <table className="w-full min-w-[400px]">
                 <thead>
-                  <tr className="border-b border-[#ffffff14]">
-                    <th className="text-right py-3 px-2 md:px-4 text-slate-400 text-xs md:text-sm font-medium">
+                  <tr className={cn(
+                    "border-b",
+                    isDark ? "border-[#ffffff14]" : "border-slate-200"
+                  )}>
+                    <th className={cn(
+                      "text-right py-3 px-2 md:px-4 text-xs md:text-sm font-medium",
+                      isDark ? "text-slate-400" : "text-slate-600"
+                    )}>
                       {t("dashboard.destination")}
                     </th>
-                    <th className="text-right py-3 px-2 md:px-4 text-slate-400 text-xs md:text-sm font-medium">
+                    <th className={cn(
+                      "text-right py-3 px-2 md:px-4 text-xs md:text-sm font-medium",
+                      isDark ? "text-slate-400" : "text-slate-600"
+                    )}>
                       {t("dashboard.date")}
                     </th>
-                    <th className="text-right py-3 px-2 md:px-4 text-slate-400 text-xs md:text-sm font-medium">
+                    <th className={cn(
+                      "text-right py-3 px-2 md:px-4 text-xs md:text-sm font-medium",
+                      isDark ? "text-slate-400" : "text-slate-600"
+                    )}>
                       {t("dashboard.status")}
                     </th>
-                    <th className="text-right py-3 px-2 md:px-4 text-slate-400 text-xs md:text-sm font-medium">
+                    <th className={cn(
+                      "text-right py-3 px-2 md:px-4 text-xs md:text-sm font-medium",
+                      isDark ? "text-slate-400" : "text-slate-600"
+                    )}>
                       {t("dashboard.actions")}
                     </th>
                   </tr>
@@ -423,13 +572,24 @@ export const Dashboard = (): JSX.Element => {
                   {latestReports.map((r) => (
                     <tr
                       key={r.destination}
-                      className="border-b border-[#ffffff0a] hover:bg-[#ffffff05]"
+                      className={cn(
+                        "border-b transition-colors",
+                        isDark 
+                          ? "border-[#ffffff0a] hover:bg-[#ffffff05]" 
+                          : "border-slate-200 hover:bg-slate-50"
+                      )}
                     >
-                      <td className="py-3 px-2 md:px-4 flex items-center gap-3 text-slate-200 text-xs md:text-sm">
+                      <td className={cn(
+                        "py-3 px-2 md:px-4 flex items-center gap-3 text-xs md:text-sm",
+                        isDark ? "text-slate-200" : "text-slate-900"
+                      )}>
                         <img src="assets/images/icons/pdf.svg" alt="" />
                         {r.destination}
                       </td>
-                      <td className="py-3 px-2 md:px-4 text-slate-400 text-xs md:text-sm">
+                      <td className={cn(
+                        "py-3 px-2 md:px-4 text-xs md:text-sm",
+                        isDark ? "text-slate-400" : "text-slate-600"
+                      )}>
                         {r.date}
                       </td>
                       <td className="py-3 px-2 md:px-4">
@@ -447,13 +607,23 @@ export const Dashboard = (): JSX.Element => {
                         <div className="flex gap-1 justify-start">
                           <button
                             type="button"
-                            className="p-2 text-slate-400 hover:text-slate-200 rounded-lg"
+                            className={cn(
+                              "p-2 rounded-lg transition-colors",
+                              isDark 
+                                ? "text-slate-400 hover:text-slate-200" 
+                                : "text-slate-500 hover:text-slate-700"
+                            )}
                           >
                             <Download className="w-4 h-4" />
                           </button>
                           <button
                             type="button"
-                            className="p-2 text-slate-400 hover:text-slate-200 rounded-lg"
+                            className={cn(
+                              "p-2 rounded-lg transition-colors",
+                              isDark 
+                                ? "text-slate-400 hover:text-slate-200" 
+                                : "text-slate-500 hover:text-slate-700"
+                            )}
                           >
                             <Eye className="w-4 h-4" />
                           </button>

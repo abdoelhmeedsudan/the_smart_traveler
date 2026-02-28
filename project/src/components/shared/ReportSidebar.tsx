@@ -1,11 +1,5 @@
 import {
   Check,
-  MapPin,
-  Clock,
-  FileText,
-  Sparkles,
-  MessageCircle,
-  ArrowRight,
   CircleCheck,
   RotateCcw
 } from "lucide-react";

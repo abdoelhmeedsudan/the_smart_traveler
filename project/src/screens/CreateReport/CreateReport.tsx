@@ -68,7 +68,7 @@ export const CreateReport = (): JSX.Element => {
       <div className="flex flex-1 min-w-0 min-h-0 overflow-hidden">
         {/* Main Content */}
         <div className={cn(
-          "flex-1 min-w-0 overflow-y-auto w-1/3 transition-colors duration-200",
+          "flex-1 min-w-0 overflow-y-auto w-3/4 transition-colors duration-200",
           isDark ? "bg-app-gray-900" : "bg-white"
         )}>
           <div className="p-4 sm:p-6 md:p-8">
@@ -545,7 +545,7 @@ export const CreateReport = (): JSX.Element => {
 
         {/* Sidebar */}
         <div className={cn(
-          "hidden lg:block w-1/3 min-w-0 border-r",
+          "hidden lg:block w-1/4 min-w-0 border-r",
           isDark ? "border-slate-700/50" : "border-slate-200"
         )}>
           <ReportSidebar />
