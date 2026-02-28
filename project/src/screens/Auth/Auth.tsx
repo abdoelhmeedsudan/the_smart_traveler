@@ -114,7 +114,7 @@ export const Auth = (): JSX.Element => {
           {t("auth.subtitle")}
         </p>
 
-        <div className={`flex gap-2 mb-6 border rounded-[16px]  ${darkMode ? 'bg-[#172133] border-slate-800' : 'bg-[#E2E8F0] border-slate-300'} p-[4px]`}>
+        <div className={`flex gap-2 mb-6 border rounded-[16px]  ${darkMode ? 'bg-[#172133] border-slate-800' : 'bg-[#F8FAFC] border-slate-200'} p-[4px]`}>
           <Button
             type="button"
             onClick={() => setMode("signup")}
@@ -138,7 +138,7 @@ export const Auth = (): JSX.Element => {
         <Button
           type="button"
           variant={darkMode ? "outline" : "default"}
-          className={`w-full rounded-[16px] mb-6 ${darkMode ? 'bg-[#172133] border-slate-700 text-slate-200 hover:bg-slate-800/50' : 'bg-[#fff] text-[#64748B] text-slate-700 border border-slate-300 hover:bg-slate-200'} ${fontAr} h-11`}
+          className={`w-full rounded-[16px] mb-6 ${darkMode ? 'bg-[#172133] border-slate-700 text-slate-200 hover:bg-slate-800/50' : 'bg-[#fff] text-[#64748B] text-slate-700 border border-slate-100 hover:bg-slate-200'} ${fontAr} h-11`}
         >
           <img
             src="/assets/images/icons/google.png"

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { BarChart3, Plus, Search, SlidersHorizontal } from "lucide-react";
+import { Plus, Search, SlidersHorizontal } from "lucide-react";
 import { AppLayout } from "../../components/layout";
 import { Button } from "../../components/ui/button";
 import { useTranslation } from "../../i18n";
@@ -94,7 +94,7 @@ export const Reports = (): JSX.Element => {
               `${fontAr} text-sm mb-8 md:mb-10`,
               isDark ? "text-slate-400" : "text-slate-600"
             )}>
-              {t("reports.subtitle") || "عرض وإدارة جميع تقارير السفر الخاصة بك"}
+              {t("reports.subtitle")}
             </p>
 
             {/* Empty State */}
@@ -117,13 +117,13 @@ export const Reports = (): JSX.Element => {
                   `${fontAr} font-bold text-xl md:text-2xl text-center mb-3`,
                   isDark ? "text-white" : "text-slate-900"
                 )}>
-                  {t("reports.emptyTitle") || "لا توجد تقارير بعد"}
+                  {t("reports.emptyTitle")}
                 </h2>
                 <p className={cn(
                   `${fontAr} text-center max-w-md mb-8 text-sm md:text-base`,
                   isDark ? "text-slate-400" : "text-slate-600"
                 )}>
-                  {t("reports.emptyDescription") || "ابدأ بإنشاء تقريرك الأول لاستكشاف جميع الميزات. بمجرد إنشاء التقرير، ستتمكن من الوصول إلى ملخصات تنفيذية وأدوات تحليل متقدمة."}
+                  {t("reports.emptyDescription")}
                 </p>
 
                 <Link to="/reports/create">
@@ -132,7 +132,7 @@ export const Reports = (): JSX.Element => {
                     isDark ? "bg-blue-600 hover:bg-blue-700" : "bg-[#1E3A8A] hover:bg-[#1a2f5e]"
                   )}>
                     <Plus className="w-5 h-5" />
-                    <span className={fontAr}>{t("reports.createNew") || "إنشاء تقرير جديد"}</span>
+                    <span className={fontAr}>{t("reports.createNew")}</span>
                   </Button>
                 </Link>
               </div>
@@ -143,7 +143,7 @@ export const Reports = (): JSX.Element => {
                   `${fontAr}`,
                   isDark ? "text-slate-400" : "text-slate-600"
                 )}>
-                  {t("reports.listPlaceholder") || "سيتم عرض التقارير هنا"}
+                  {t("reports.listPlaceholder")}
                 </p>
               </div>
             )}

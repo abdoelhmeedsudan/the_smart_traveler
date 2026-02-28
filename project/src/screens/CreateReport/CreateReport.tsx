@@ -1,19 +1,21 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { Button } from "../../components/ui/button";
 import { Card, CardContent } from "../../components/ui/card";
 import { Input } from "../../components/ui/input";
 import { AppLayout } from "../../components/layout";
 import { ReportSidebar } from "../../components/shared";
 import { useTranslation } from "../../i18n";
-import { Link2, ChevronDown, Sparkles, Globe } from "lucide-react";
+import { Link2, ChevronDown, Sparkles, Globe, AlertCircle, CheckCircle } from "lucide-react";
 import { fontAr } from "../../lib/constants";
 import { ToggleTheme } from "../../components/shared/toggle-theme";
 import { useTheme } from "../../contexts/ThemeContext";
 import { cn } from "../../lib/utils";
+import { createBriefing } from "../../lib/api";
 
 export const CreateReport = (): JSX.Element => {
   const t = useTranslation();
+  const navigate = useNavigate();
   const { theme } = useTheme();
   const isDark = theme === "dark";
   const [eventName, setEventName] = useState("");
@@ -26,6 +28,88 @@ export const CreateReport = (): JSX.Element => {
   const [notes, setNotes] = useState("");
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
+  const [delegateName, setDelegateName] = useState("test");
+  const [delegateRole, setDelegateRole] = useState("test");
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<any | null>(null);
+  const [success, setSuccess] = useState(false);
+
+  // Auto-dismiss error after 10 seconds
+  useEffect(() => {
+    if (error) {
+      const timer = setTimeout(() => {
+        setError(null);
+      }, 10000); // 10 seconds
+      return () => clearTimeout(timer);
+    }
+  }, [error]);
+
+  // Auto-dismiss success after 10 seconds
+  useEffect(() => {
+    if (success) {
+      const timer = setTimeout(() => {
+        setSuccess(false);
+      }, 10000); // 10 seconds
+      return () => clearTimeout(timer);
+    }
+  }, [success]);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    setSuccess(false);
+
+    // Validate required fields
+    if (!eventName || !country || !city || !startDate || !endDate) {
+      setError(t("createReport.validationError") || "Please fill in all required fields");
+      return;
+    }
+
+    setIsLoading(true);
+
+    try {
+      const dateRange = `${startDate} to ${endDate}`;
+      
+      const response = await createBriefing({
+        conference_name: eventName,
+        dates: dateRange,
+        city,
+        country,
+        conference_url: eventLink,
+        delegate_name: delegateName,
+        delegate_role: delegateRole,
+        special_focus: notes + (venue ? ` | Venue: ${venue}` : ""),
+      });
+
+      if (response.success) {
+        setSuccess(true);
+        // Reset form
+        setEventName("");
+        setReportLang("ar");
+        setEventType("");
+        setEventLink("");
+        setCountry("");
+        setCity("");
+        setVenue("");
+        setNotes("");
+        setStartDate("");
+        setEndDate("");
+        setDelegateName("");
+        setDelegateRole("");
+        
+        // Redirect to reports after 2 seconds
+        setTimeout(() => {
+          navigate("/reports");
+        }, 2000);
+      } else {
+        setError(response.error || "Failed to create briefing");
+      }
+    } catch (err) {
+      setError(err );
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   return (
     <AppLayout>
@@ -68,14 +152,14 @@ export const CreateReport = (): JSX.Element => {
       <div className="flex flex-1 min-w-0 min-h-0 overflow-hidden">
         {/* Main Content */}
         <div className={cn(
-          "flex-1 min-w-0 overflow-y-auto w-3/4 transition-colors duration-200",
-          isDark ? "bg-app-gray-900" : "bg-white"
+          "flex-1  mx-[180px] overflow-y-auto w-3/4 transition-colors duration-200",
+          isDark ? "bg-app-gray-900" : "bg-transparent"
         )}>
           <div className="p-4 sm:p-6 md:p-8">
             <div className="max-w-2xl mx-auto w-full">
               <div className="flex flex-col items-center gap-3 mb-2">
               <img
-                src="/assets/images/icons/new-report.svg"
+                src={`/assets/images/icons/new-report${isDark ? "" : "-light"}.svg`}
                 width={64}
                 height={64}
                 alt="Create Report Icon"
@@ -93,9 +177,11 @@ export const CreateReport = (): JSX.Element => {
                 {t("createReport.subtitle")}
               </p>
               </div>
+
+            
             </div>
 
-            <div className="space-y-6">
+            <form onSubmit={handleSubmit} className="space-y-6">
               <Card className={cn(
                 "rounded-xl overflow-hidden transition-colors duration-200",
                 isDark 
@@ -109,7 +195,7 @@ export const CreateReport = (): JSX.Element => {
                   )}>
                     <div className="flex items-center gap-3">
                       <img
-                        src="/assets/images/icons/event-details.svg"
+                        src={`/assets/images/icons/event-details${isDark ? "" : "-light"}.svg`}
                         alt=""
                       />
                       <h2 className={cn(
@@ -141,13 +227,15 @@ export const CreateReport = (): JSX.Element => {
                       <label
                         htmlFor="event-name"
                         className={cn(
-                          `block text-xs mb-1.5 ${fontAr}`,
+                          `block text-xs mb-1.5 font-bold ${fontAr}`,
                           isDark ? "text-slate-400" : "text-slate-600"
                         )}
                       >
                         {t("createReport.eventName")}
+                        <span className="text-red-500 ms-2">*</span>
                       </label>
                       <Input
+                         required
                         id="event-name"
                         value={eventName}
                         onChange={(e) => setEventName(e.target.value)}
@@ -165,11 +253,12 @@ export const CreateReport = (): JSX.Element => {
                       <label
                         htmlFor="report-lang"
                         className={cn(
-                          `block text-xs mb-1.5 ${fontAr}`,
+                          `block text-xs mb-1.5 font-bold ${fontAr}`,
                           isDark ? "text-slate-400" : "text-slate-600"
                         )}
                       >
                         {t("createReport.reportLang")}
+                       <span className="text-red-500 ms-2">*</span>
                       </label>
                       <div className="relative">
                         <select
@@ -193,7 +282,7 @@ export const CreateReport = (): JSX.Element => {
                       <label
                         htmlFor="event-type"
                         className={cn(
-                          `block text-xs mb-1.5 ${fontAr}`,
+                          `block text-xs mb-1.5 font-bold ${fontAr}`,
                           isDark ? "text-slate-400" : "text-slate-600"
                         )}
                       >
@@ -235,7 +324,7 @@ export const CreateReport = (): JSX.Element => {
                       <label
                         htmlFor="event-link"
                         className={cn(
-                          `block text-xs mb-1.5 ${fontAr}`,
+                          `block text-xs mb-1.5 font-bold ${fontAr}`,
                           isDark ? "text-slate-400" : "text-slate-600"
                         )}
                       >
@@ -248,7 +337,7 @@ export const CreateReport = (): JSX.Element => {
                           onChange={(e) => setEventLink(e.target.value)}
                           placeholder={t("createReport.eventLinkPlaceholder")}
                           className={cn(
-                            "pl-9 h-11 transition-colors rounded-lg",
+                            "pl-9 h-11 transition-colors rounded-lg px-8",
                             isDark
                               ? "bg-[#0f172a] border-[#334155] text-slate-200 placeholder:text-slate-500"
                               : "bg-[#F1F5F9] border-slate-300 text-slate-900 placeholder:text-slate-400"
@@ -274,7 +363,7 @@ export const CreateReport = (): JSX.Element => {
                   )}>
                     <div className="flex items-center gap-3">
                       <img
-                        src="/assets/images/icons/loc.svg"
+                        src={`/assets/images/icons/loc${isDark ? "" : "-light"}.svg`}
                         alt=""
                       />
                       <h2 className={cn(
@@ -301,11 +390,12 @@ export const CreateReport = (): JSX.Element => {
                       <label
                         htmlFor="country"
                         className={cn(
-                          `block text-xs mb-1.5 ${fontAr}`,
+                          `block text-xs mb-1.5 font-bold ${fontAr}`,
                           isDark ? "text-slate-400" : "text-slate-600"
                         )}
                       >
                         {t("createReport.country")}
+                        <span className="text-red-500 ms-2">*</span>
                       </label>
                       <Input
                         id="country"
@@ -324,11 +414,12 @@ export const CreateReport = (): JSX.Element => {
                       <label
                         htmlFor="city"
                         className={cn(
-                          `block text-xs mb-1.5 ${fontAr}`,
+                          `block text-xs mb-1.5 font-bold ${fontAr}`,
                           isDark ? "text-slate-400" : "text-slate-600"
                         )}
                       >
                         {t("createReport.city")}
+                        <span className="text-red-500 ms-2">*</span>
                       </label>
                       <Input
                         id="city"
@@ -347,7 +438,7 @@ export const CreateReport = (): JSX.Element => {
                       <label
                         htmlFor="venue"
                         className={cn(
-                          `block text-xs mb-1.5 ${fontAr}`,
+                          `block text-xs mb-1.5 font-bold ${fontAr}`,
                           isDark ? "text-slate-400" : "text-slate-600"
                         )}
                       >
@@ -383,7 +474,7 @@ export const CreateReport = (): JSX.Element => {
                     )}>
                     <div className="flex items-center gap-3">
                       <img
-                        src="/assets/images/icons/calendar.svg"
+                        src={`/assets/images/icons/calendar${isDark ? "" : "-light"}.svg`}
                         alt=""
                       />
                        <h2 className={cn(
@@ -410,11 +501,12 @@ export const CreateReport = (): JSX.Element => {
                       <label
                         htmlFor="start-date"
                         className={cn(
-                          `block text-xs mb-1.5 ${fontAr}`,
+                          `block text-xs mb-1.5 font-bold ${fontAr}`,
                           isDark ? "text-slate-400" : "text-slate-600"
                         )}
                       >
                         {t("createReport.startDate")}
+                          <span className="text-red-500 ms-2">*</span>
                       </label>
                       <Input
                         id="start-date"
@@ -433,11 +525,12 @@ export const CreateReport = (): JSX.Element => {
                       <label
                         htmlFor="end-date"
                         className={cn(
-                          `block text-xs mb-1.5 ${fontAr}`,
+                          `block text-xs mb-1.5 font-bold ${fontAr}`,
                           isDark ? "text-slate-400" : "text-slate-600"
                         )}
                       >
                         {t("createReport.endDate")}
+                        <span className="text-red-500 ms-2">*</span>
                       </label>
                       <Input
                         id="end-date"
@@ -468,7 +561,7 @@ export const CreateReport = (): JSX.Element => {
                     )}>
                     <div className="flex items-center gap-3">
                       <img
-                        src="/assets/images/icons/chat.svg"
+                        src={`/assets/images/icons/chat${isDark ? "" : "-light"}.svg`}
                         alt=""
                       />
                      <h2 className={cn(
@@ -494,7 +587,7 @@ export const CreateReport = (): JSX.Element => {
                     <label
                       htmlFor="notes"
                       className={cn(
-                        `block text-xs mb-1.5 ${fontAr}`,
+                        `block text-xs mb-1.5 font-bold ${fontAr}`,
                         isDark ? "text-slate-400" : "text-slate-600"
                       )}
                     >
@@ -531,15 +624,63 @@ export const CreateReport = (): JSX.Element => {
                   {t("createReport.cancel")}
                  
                 </Link>
-                <Button className={cn(
-                  " text-white px-6 transition-colors",
-                  isDark ? "bg-blue-600 hover:bg-blue-700" : "bg-[#1E3A8A] hover:bg-[#1E3A8A]/90"
-                )}>
-                  {t("createReport.submit")}
-                  <Sparkles className="w-2 h-2" />
+                <Button
+                  type="submit"
+                  disabled={isLoading || success}
+                  className={cn(
+                    "text-white px-6 transition-colors disabled:opacity-50 disabled:cursor-not-allowed",
+                    isDark ? "bg-blue-600 hover:bg-blue-700" : "bg-[#1E3A8A] hover:bg-[#1E3A8A]/90"
+                  )}
+                >
+                  {isLoading ? (
+                    <>
+                      <span className="inline-block animate-spin mr-2">⏳</span>
+                      {t("createReport.submitting") || "Submitting..."}
+                    </>
+                  ) : (
+                    <>
+                      {t("createReport.submit")}
+                      <Sparkles className="w-4 h-4 ml-2" />
+                    </>
+                  )}
                 </Button>
               </div>
-            </div>
+                {/* Success Message */}
+              {success && (
+                <div className={cn(
+                  "mb-6 p-4 rounded-lg flex items-start gap-3 border",
+                  "bg-emerald-500/10 border-emerald-500/30"
+                )}>
+                  <CheckCircle className="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" />
+                  <div>
+                    <p className="font-semibold text-emerald-600 dark:text-emerald-400">
+                      {t("createReport.successMessage") || "Briefing created successfully! Redirecting..."}
+                    </p>
+                  </div>
+                </div>
+              )}
+
+              {/* Error Message */}
+              {error && (
+                <div className={cn(
+                  "mb-6 p-4 rounded-lg flex items-start gap-3 border",
+                  "bg-red-500/10 border-red-500/30"
+                )}>
+                  <AlertCircle className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
+                  <div>
+                    <p className="font-semibold text-red-600 dark:text-red-400">
+                      {t("createReport.errorMessage") || "Error"}
+                    </p>
+                    <p className={cn(
+                      "text-sm mt-1",
+                      isDark ? "text-red-300" : "text-red-700"
+                    )}>
+                      {error}
+                    </p>
+                  </div>
+                </div>
+              )}
+            </form>
           </div>
         </div>
 

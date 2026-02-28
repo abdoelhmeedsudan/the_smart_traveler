@@ -57,7 +57,7 @@ export const Assistant = (): JSX.Element => {
         isDark ? "border-slate-800" : "border-slate-200"
       )}>
           <div className="flex gap-2">
-            <img src="/assets/images/icons/assistant.svg" alt="" />
+            <img src={`/assets/images/icons/assistant${isDark ? "" : "-light"}.svg`} alt="" />
             <h1 className={cn(
               `${fontAr} font-bold text-weight-700 text-[30px] md:text-xl`,
               isDark ? "text-white" : "text-slate-900"
@@ -85,7 +85,7 @@ export const Assistant = (): JSX.Element => {
                 <span className={cn(
                   `${fontAr} text-[14px]`,
                   isDark ? "text-slate-400" : "text-slate-600"
-                )}>متصل الان</span>
+                )}>{t("assistant.connectedNow")}</span>
             </div>
             
             {/* <Avatar className="w-9 h-9 border border-slate-600 shrink-0">
@@ -173,7 +173,8 @@ export const Assistant = (): JSX.Element => {
 
             <div className="flex flex-col gap-3 w-full mt-auto">
               <div className="flex gap-2">
-              <img src="/assets/images/icons/suggetions.svg" alt="" />
+            
+              <img src={`/assets/images/icons/suggetions${isDark ? "" : "-light"}.svg`} alt="" />
               <p className={cn(
                 `${fontAr} font-normal text-sm`,
                 isDark ? "text-slate-400" : "text-slate-600"
@@ -189,7 +190,7 @@ export const Assistant = (): JSX.Element => {
                       "h-full min-h-12 flex items-center justify-center text-right px-4 py-3 rounded-xl border transition-colors",
                       isDark
                         ? "bg-[#0f172a99] border-[#3b82f64c] hover:bg-[#0f172a] text-slate-200"
-                        : "bg-slate-100/80 border-[#1E3A8A]/30 hover:bg-slate-100 text-slate-700"
+                        : "bg-white/80  border-slate-100 hover:bg-slate-100  backdrop-blur-lg text-slate-700"
                     )}
                     onClick={() => sendMessage(t(item.questionKey), item.responseKey)}
                   >

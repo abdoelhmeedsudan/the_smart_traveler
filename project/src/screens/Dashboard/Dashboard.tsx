@@ -113,7 +113,7 @@ export const Dashboard = (): JSX.Element => {
     iconBgColor: isDark ? "bg-[#3B82F6]/20" : "bg-[#EFF6FF]",
     icon: FileCheck,
     color: isDark ? "text-white" : "text-[#1E3A8A]",
-    iconUrl: "/assets/images/icons/total-reps.svg",
+    iconUrl: `/assets/images/icons/total-reps${isDark ? "" : "-light"}.svg`,
   },
   {
     labelKey: "dashboard.readyReports",
@@ -206,7 +206,7 @@ export const Dashboard = (): JSX.Element => {
             )}>
               <div className="flex items-center gap-2">
                 {/* <Globe className="w-5 h-5 text-slate-400 shrink-0" /> */}
-                <img src="/assets/images/icons/world.png" />
+                <img src={`/assets/images/icons/${isDark ? "world.png" : "world.svg"}`} alt="World Icon" />
                 <h2 className={cn(
                   `${fontAr} font-semibold text-base`,
                   isDark ? "text-white" : "text-slate-900"
@@ -272,7 +272,8 @@ export const Dashboard = (): JSX.Element => {
                   "px-4 flex gap-3 items-center text-sm",
                   isDark ? "text-white" : "text-slate-900"
                 )}>
-                  <img src="assets/images/icons/fly.svg" alt="" />
+                  <img src={`assets/images/icons/fly${isDark ? '' : '-light'}.svg`} alt="" />
+
                   {t("dashboard.upcomingDestinations")}
                 </p>
                 <div className="flex gap-3">
@@ -392,7 +393,7 @@ export const Dashboard = (): JSX.Element => {
                     "w-full font-bold transition-colors",
                     isDark 
                       ? "bg-transparent text-blue-600 hover:bg-transparent" 
-                      : "bg-transparent text-[#1E3A8A]"
+                      : "bg-transparent text-[#1E3A8A] hover:bg-transparent"
                   )}
                 >
                   <span className={`${fontAr} text-sm`}>
@@ -491,7 +492,7 @@ export const Dashboard = (): JSX.Element => {
                     "w-full font-bold transition-colors",
                     isDark 
                       ? "bg-transparent text-blue-600 hover:bg-transparent" 
-                      : "bg-transparent text-[#1E3A8A]"
+                      : "bg-transparent text-[#1E3A8A] hover:bg-transparent"
                   )}
                 >
                   <span className={`${fontAr} text-sm`}>
@@ -525,10 +526,10 @@ export const Dashboard = (): JSX.Element => {
                 variant="ghost"
                 size="sm"
                 className={cn(
-                  "justify-start sm:justify-end transition-colors",
+                  "justify-start sm:justify-end font-bold transition-colors",
                   isDark 
-                    ? "text-blue-500 hover:text-slate-200" 
-                    : "text-blue-600 hover:text-blue-700"
+                    ? "text-blue-500 hover:text-slate-200 hover:bg-transparent" 
+                    : "text-[#1E3A8A] hover:text-[#1E3A8A] hover:bg-transparent"
                 )}
               >
                 {t("dashboard.viewAll")}
