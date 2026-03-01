@@ -91,7 +91,7 @@ export const Reports = (): JSX.Element => {
               </h1>
             </div>
             <p className={cn(
-              `${fontAr} text-sm mb-8 md:mb-10`,
+              `${fontAr} text-sm `,
               isDark ? "text-slate-400" : "text-slate-600"
             )}>
               {t("reports.subtitle")}
@@ -100,7 +100,7 @@ export const Reports = (): JSX.Element => {
             {/* Empty State */}
             {reports.length === 0 ? (
               <div className={cn(
-                "relative flex flex-col items-center justify-start pt-[166px] min-h-[750px] px-4 border rounded-[32px] transition-colors",
+                "relative flex flex-col items-center justify-start mt-8 md:mt-10 pt-[166px] min-h-[750px] px-4 border rounded-[32px] transition-colors",
                 isDark 
                   ? "bg-slate-900 border-slate-800" 
                   : "bg-slate-50 border-slate-200"
@@ -137,7 +137,7 @@ export const Reports = (): JSX.Element => {
                 </Link>
               </div>
             ) : (
-              <div className={cn("p-6 space-y-8", fontAr)}>
+              <div className={cn(" py-6 space-y-8", fontAr)}>
       
       {/* Header */}
       <div
