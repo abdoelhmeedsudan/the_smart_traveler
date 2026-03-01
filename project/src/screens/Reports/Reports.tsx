@@ -1,11 +1,11 @@
 import { Link } from "react-router-dom";
-import { Calendar, FileText, MapPin, Plus, Search, SlidersHorizontal, Users } from "lucide-react";
+import { Building2, Calendar, Cloud, Globe, Landmark, MapPin, Plus, Quote, Search, SlidersHorizontal, Users } from "lucide-react";
 import { AppLayout } from "../../components/layout";
 import { Button } from "../../components/ui/button";
 import { useTranslation } from "../../i18n";
 import { fontAr } from "../../lib/constants";
 import { Input } from "../../components/ui/input";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTheme } from "../../contexts/ThemeContext";
 import { cn } from "../../lib/utils";
 
@@ -17,7 +17,20 @@ export const Reports = (): JSX.Element => {
   // TODO: Replace with actual reports data from API
   const reports: unknown[] = [{ id: 1, title: "Report 1" }, { id: 2, title: "Report 2" }];
   const [searcTerm, setsSarcTerm] = useState("");
+ const [report, setReport] = useState<any>(null);
 
+  useEffect(() => {
+    const stored = localStorage.getItem("selectedReport");
+    if (stored) {
+      setReport(JSON.parse(stored));
+    }
+  }, []);
+    const cardStyle = cn(
+    "rounded-2xl p-6 border transition-colors",
+    isDark
+      ? "bg-[#0f172a] border-[#334155]"
+      : "bg-white border-slate-200"
+  );
   return (
     <AppLayout>
          
@@ -98,7 +111,7 @@ export const Reports = (): JSX.Element => {
             </p>
 
             {/* Empty State */}
-            {reports.length === 0 ? (
+            {report === null ? (
               <div className={cn(
                 "relative flex flex-col items-center justify-start mt-8 md:mt-10 pt-[166px] min-h-[750px] px-4 border rounded-[32px] transition-colors",
                 isDark 
@@ -137,158 +150,120 @@ export const Reports = (): JSX.Element => {
                 </Link>
               </div>
             ) : (
-              <div className={cn(" py-6 space-y-8", fontAr)}>
-      
+             <div className={cn("p-8 max-w-7xl mx-auto space-y-10", fontAr)}>
+
       {/* Header */}
-      <div
-        className={cn(
-          "rounded-2xl p-6 shadow-sm border transition-colors",
-          isDark
-            ? "bg-[#0f172a] border-[#334155]"
-            : "bg-white border-slate-200"
-        )}
-      >
-        <h1 className="text-xl font-bold mb-2">
-          القمة العالمية للحكومات 2026
+      <div className={cardStyle}>
+        <h1 className="text-2xl font-bold mb-2">
+          {report.conference_research.official_name}
         </h1>
+        <p className="text-sm opacity-70 mb-6">
+          {report.conference_research.theme}
+        </p>
 
-        <div className="flex flex-wrap gap-6 text-sm opacity-80">
-          <div className="flex items-center gap-2">
-            <Calendar size={16} />
-            <span>10–12 فبراير 2026</span>
+        <div className="grid md:grid-cols-2 gap-6 text-sm">
+          <div className="flex gap-2 items-center">
+            <Calendar size={16} className={isDark ? "text-blue-400" : "text-[#1E3A8A]"}/>
+            {report.conference_research.dates}
           </div>
-          <div className="flex items-center gap-2">
-            <MapPin  size={16} />
-            <span>دبي - الإمارات</span>
+          <div className="flex gap-2 items-center">
+            <MapPin size={16} className={isDark ? "text-blue-400" : "text-[#1E3A8A]"}/>
+            {report.conference_research.venue}
           </div>
-          <div className="flex items-center gap-2">
-            <Users size={16} />
-            <span>6,250+ مشارك</span>
+          <div className="flex gap-2 items-center">
+            <Users size={16} className={isDark ? "text-blue-400" : "text-[#1E3A8A]"}/>
+            {report.conference_research.approx_attendees}
+          </div>
+          <div className="flex gap-2 items-center">
+            <Building2 size={16} className={isDark ? "text-blue-400" : "text-[#1E3A8A]"}/>
+            {report.conference_research.organiser}
           </div>
         </div>
       </div>
 
-      {/* Info Cards */}
-      <div className="grid md:grid-cols-3 gap-6">
-        {[
-          {
-            title: "النظام الحكومي",
-            value: "اتحاد إماراتي - ملكي شبه دستوري",
-          },
-          {
-            title: "العملة",
-            value: "الدرهم الإماراتي (AED)",
-          },
-          {
-            title: "الطقس المتوقع",
-            value: "17–30° م - غائم جزئياً",
-          },
-        ].map((item, i) => (
-          <div
-            key={i}
-            className={cn(
-              "rounded-xl p-5 border transition-colors",
-              isDark
-                ? "bg-[#0f172a] border-[#334155]"
-                : "bg-[#F8FAFC] border-slate-200"
-            )}
-          >
-            <p className="text-xs opacity-60 mb-2">{item.title}</p>
-            <p className="font-semibold text-sm">{item.value}</p>
-          </div>
-        ))}
-      </div>
-
-      {/* Top Speakers */}
-      <div>
-        <h2 className="text-lg font-bold mb-4">المتحدثون الرئيسيون</h2>
-
-        <div className="grid md:grid-cols-4 gap-6">
-          {[
-            {
-              name: "Tedros Ghebreyesus",
-              org: "WHO",
-            },
-            {
-              name: "Elon Musk",
-              org: "Neuralink",
-            },
-            {
-              name: "Sam Altman",
-              org: "OpenAI",
-            },
-            {
-              name: "Jensen Huang",
-              org: "NVIDIA",
-            },
-          ].map((speaker, i) => (
-            <div
-              key={i}
-              className={cn(
-                "rounded-xl p-4 border transition-all hover:shadow-md",
-                isDark
-                  ? "bg-[#0f172a] border-[#334155]"
-                  : "bg-white border-slate-200"
-              )}
-            >
-              <div className="h-16 w-16 rounded-full bg-slate-300 mb-3" />
-              <p className="font-semibold text-sm">{speaker.name}</p>
-              <p className="text-xs opacity-60">{speaker.org}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Reports List */}
-      <div>
-        <h2 className="text-lg font-bold mb-4">التقارير</h2>
-
-        <div className="space-y-4">
-          {[
-            {
-              title: "زيارة القمة العالمية للحكومات 2026",
-              status: "Completed",
-            },
-            {
-              title: "تحليل جلسات الذكاء الاصطناعي",
-              status: "In Review",
-            },
-            {
-              title: "مذكرة تنظيم الأجهزة الطبية",
-              status: "Draft",
-            },
-          ].map((report, i) => (
-            <div
-              key={i}
-              className={cn(
-                "flex justify-between items-center rounded-xl p-4 border",
-                isDark
-                  ? "bg-[#0f172a] border-[#334155]"
-                  : "bg-white border-slate-200"
-              )}
-            >
-              <div className="flex items-center gap-3">
-                <FileText size={18} />
-                <span className="text-sm font-medium">
-                  {report.title}
-                </span>
-              </div>
-
-              <span
+      {/* Thematic Tracks */}
+      <div className={cardStyle}>
+        <h2 className="text-lg font-bold mb-4">المسارات الرئيسية</h2>
+        <div className="grid md:grid-cols-2 gap-4 text-sm">
+          {report.conference_research.thematic_tracks.map(
+            (track: string, i: number) => (
+              <div
+                key={i}
                 className={cn(
-                  "text-xs px-3 py-1 rounded-full",
-                  report.status === "Completed" &&
-                    "bg-emerald-100 text-emerald-700",
-                  report.status === "In Review" &&
-                    "bg-amber-100 text-amber-700",
-                  report.status === "Draft" &&
-                    "bg-slate-200 text-slate-700"
+                  "p-4 rounded-xl",
+                  isDark ? "bg-[#1e293b]" : "bg-[#F1F5F9]"
                 )}
               >
-                {report.status}
-              </span>
+                {track}
+              </div>
+            )
+          )}
+        </div>
+      </div>
+
+      {/* Country Logistics */}
+      <div className={cardStyle}>
+        <h2 className="text-lg font-bold mb-4">معلومات الدولة</h2>
+
+        <div className="grid md:grid-cols-3 gap-6 text-sm">
+          <div className="flex gap-2 items-center">
+            <Landmark size={16} className={isDark ? "text-blue-400" : "text-[#1E3A8A]"}/>
+            العاصمة: {report.country_logistics.capital}
+          </div>
+          <div className="flex gap-2 items-center">
+            <Globe size={16} className={isDark ? "text-blue-400" : "text-[#1E3A8A]"}/>
+            السكان: {report.country_logistics.population}
+          </div>
+          <div>
+            العملة: {report.country_logistics.currency}
+            <div className="opacity-60 text-xs">
+              {report.country_logistics.exchange}
             </div>
+          </div>
+        </div>
+      </div>
+
+      {/* weather_forecast */}
+      <div className={cardStyle}>
+        <h2 className="text-lg font-bold mb-4">الطقس المتوقع</h2>
+        <div className="flex items-center gap-3 text-sm">
+          <Cloud size={18} className={isDark ? "text-blue-400" : "text-[#1E3A8A]"} />
+          {report.weather_forecast.temperature_range_c} 
+        </div>
+      </div>
+
+      {/* Objectives */}
+      <div className={cardStyle}>
+        <h2 className="text-lg font-bold mb-4">أهداف الزيارة</h2>
+        <ul className="space-y-3 list-disc pr-5 text-sm">
+          {report.talking_points.visit_objectives.map((obj: string, i: number) => (
+            <li key={i}>{obj}</li>
           ))}
+        </ul>
+      </div>
+
+      {/* Key Messages */}
+      <div className={cardStyle}>
+        <h2 className="text-lg font-bold mb-4">الرسائل الرئيسية</h2>
+        <div className="space-y-4">
+         {report.talking_points.key_messages
+  ?.split('\n')
+  .map((msg: string) => msg.replace(/^\*\s?/, "").replace(/"/g, "").trim())
+  .filter((msg: string) => msg.length > 0)
+  .map((msg: string, i: number) => (
+    <div
+      key={i}
+      className={cn(
+        "p-4 rounded-xl flex gap-3 text-sm",
+        isDark ? "bg-[#1e293b]" : "bg-[#F1F5F9]"
+      )}
+    >
+     
+      <Quote size={16}  className={"opacity mt-1 " + (isDark ? "text-blue-400" : "text-[#1E3A8A]" )}/>
+     
+      <span>{msg}</span>
+    </div>
+  ))}
         </div>
       </div>
     </div>

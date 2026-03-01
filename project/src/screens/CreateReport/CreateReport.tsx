@@ -118,8 +118,7 @@ export const CreateReport = (): JSX.Element => {
         conference_url: eventLink,
         delegate_name: delegateName,
         delegate_role: delegateRole,
-        special_focus: "Technology, AI & Innovation",
-        conference_url: "https://onegiantleap.com/",
+        special_focus: notes,
         agenda_speakers_url: "https://onegiantleap.com/speakers",
         speakers_url: "https://onegiantleap.com/speakers",
       });
@@ -139,7 +138,8 @@ export const CreateReport = (): JSX.Element => {
         setEndDate("");
         setDelegateName("");
         setDelegateRole("");
-
+        localStorage.setItem("selectedReport", JSON.stringify(response.data)); // Store the created report in localStorage
+        
         // Redirect to reports after 2 seconds
         setTimeout(() => {
           navigate("/reports");
@@ -314,8 +314,8 @@ export const CreateReport = (): JSX.Element => {
                         )}
                       />
                     </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div>
+                    <div className="grid  gap-4">
+                      {/* <div>
                         <label
                           htmlFor="report-lang"
                           className={cn(
@@ -343,7 +343,7 @@ export const CreateReport = (): JSX.Element => {
                           </select>
                           <ChevronDown className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500 pointer-events-none" />
                         </div>
-                      </div>
+                      </div> */}
                       <div>
                         <label
                           htmlFor="event-type"
